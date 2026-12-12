@@ -10,7 +10,7 @@ YggUtils has its own startup/exit results, and the Minecraft server process has 
 
 | Code | Situation | What to do |
 | --- | --- | --- |
-| `0` | The configuration file was missing and YggUtils created a blank one. | Fill in `authserver` and `serverfile`, then run again. |
+| `0` | The configuration file was missing and YggUtils created it with example values. | Fill in `authserver` and `serverfile`, then run again. |
 | `0` | A required configuration value is empty. | Fill in both values in `YggUtils.yml`, then run again. |
 | `0` | The server process exited cleanly. | No action is needed if you intended to stop it. |
 | `1` | The configured server JAR could not be found. | Check `serverfile` and the directory from which YggUtils is run. |
@@ -25,6 +25,6 @@ YggUtils has its own startup/exit results, and the Minecraft server process has 
 | Server process status | Meaning to YggUtils | Result |
 | --- | --- | --- |
 | `0` | Clean exit, such as a normal `stop` command. | YggUtils exits. |
-| Non-zero | Unexpected exit. | YggUtils waits 3 seconds and tries again. |
+| Non-zero | Unexpected exit. | YggUtils restarts after 3 seconds only when `autoRestart: true`; otherwise YggUtils exits. |
 
 YggUtils makes this decision based on whether the server status is zero; it does not provide a separate table of server-specific error meanings. See [Auto-Restart](/docs/auto-restart) for what to do when a restart repeats.

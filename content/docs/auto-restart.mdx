@@ -4,12 +4,21 @@ description: Learn when YggUtils restarts the server and how to stop it cleanly.
 icon: RefreshCw
 ---
 
-YggUtils decides what to do after the Minecraft server process exits by checking its exit code. This decision applies to the server process, not to setup failures that happen before launch.
+YggUtils decides what to do after the Minecraft server process exits by checking its exit code. Automatic restarts are disabled by default and must be enabled explicitly. This decision applies to the server process, not to setup failures that happen before launch.
 
 | Server exit status | YggUtils behavior |
 | --- | --- |
 | `0` | Treats the server as cleanly stopped and exits. |
-| Non-zero | Waits 3 seconds, then tries to start the server again. |
+| Non-zero with `autoRestart: false` | Stops YggUtils instead of restarting the server. |
+| Non-zero with `autoRestart: true` | Waits 3 seconds, then tries to start the server again. |
+
+```yaml title="YggUtils.yml"
+authserver: https://auth.example.com
+serverfile: server.jar
+autoRestart: true
+```
+
+Existing configuration files that do not contain `autoRestart` use the default value `false`. Set `autoRestart: true` only if YggUtils should try to restart the server after an unexpected non-zero exit.
 
 ## Stop normally
 
