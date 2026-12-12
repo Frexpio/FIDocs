@@ -33,7 +33,7 @@ This guide takes you from the downloaded JARs to a server launch. You will need 
     java -jar YggUtils.jar
     ```
 
-    On the first run, YggUtils creates `YggUtils.yml` with blank settings and stops so you can edit it.
+    On the first run, YggUtils creates `YggUtils.yml` with example settings and stops so you can replace them.
   </Step>
   <Step>
     ### Add your service URL and server JAR name
@@ -43,9 +43,10 @@ This guide takes you from the downloaded JARs to a server launch. You will need 
     ```yaml title="YggUtils.yml"
     authserver: https://auth.example.com
     serverfile: server.jar
+    autoRestart: false
     ```
 
-    `authserver` is the root URL for your authentication service. `serverfile` is the server JAR filename, relative to the directory you run YggUtils from. See [Configuration](/docs/configuration) for validation details.
+    `authserver` is the root URL for your authentication service. `serverfile` is the server JAR filename, relative to the directory you run YggUtils from. `autoRestart: false` keeps automatic restarts disabled. Set it to `true` only if YggUtils should restart the server after a non-zero exit. See [Configuration](/docs/configuration) for validation details.
   </Step>
   <Step>
     ### Start the server

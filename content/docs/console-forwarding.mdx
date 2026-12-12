@@ -25,5 +25,5 @@ YggUtils displays the server's output in the console. The server's standard outp
 This is a local input/output connection to the server process. It is not a remote console service such as RCON, and it does not parse server messages into events. Use your server software or plugins for remote administration, log rotation, and event-specific behavior.
 
 <Callout type="warn" title="Stopping the server">
-  Use the server's `stop` command for a normal shutdown. If the server exits with a non-zero status instead, YggUtils treats that as an unexpected exit; see [Auto-Restart](/docs/auto-restart).
+  Use the server's `stop` command for a normal shutdown. If the server exits with a non-zero status instead, YggUtils treats that as an unexpected exit and restarts only when `autoRestart: true`; see [Auto-Restart](/docs/auto-restart).
 </Callout>

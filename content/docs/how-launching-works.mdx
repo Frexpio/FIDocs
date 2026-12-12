@@ -32,7 +32,7 @@ Running `java -jar YggUtils.jar` starts YggUtils first. YggUtils prepares the au
   <Step>
     ### 5. Handle the server exit
 
-    YggUtils checks the server process's exit code. A clean exit ends the wrapper; a non-zero exit triggers a restart after a delay. See [Auto-Restart](/docs/auto-restart).
+    YggUtils checks the server process's exit code. A clean exit ends the wrapper. A non-zero exit restarts the server after a delay only when `autoRestart: true`; the default `false` setting exits YggUtils instead. See [Auto-Restart](/docs/auto-restart).
   </Step>
 </Steps>
 

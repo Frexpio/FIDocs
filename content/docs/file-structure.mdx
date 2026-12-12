@@ -20,7 +20,7 @@ server/                           # working directory
 
 | Path | Purpose | Notes |
 | --- | --- | --- |
-| `YggUtils.yml` | Stores `authserver` and `serverfile`. | Generated with blank values if missing. See [Configuration](/docs/configuration). |
+| `YggUtils.yml` | Stores `authserver`, `serverfile`, and `autoRestart`. | Generated with example values and `autoRestart: false` if missing. See [Configuration](/docs/configuration). |
 | `meta/authlibinjector.jar` | Authlib-injector agent attached to the server. | Downloaded if absent. See [Authlib Injector](/docs/authlib-injector). |
 | `YggUtils-server.log` | Captures server output. | Output is appended; YggUtils does not clear the file between runs. See [Console Forwarding](/docs/console-forwarding). |
 | Your server JAR | The Minecraft server that YggUtils starts. | The `serverfile` value points to it; it must exist before launch. |

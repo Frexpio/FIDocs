@@ -4,11 +4,12 @@ description: Configure the authentication service and Minecraft server JAR in Yg
 icon: Settings
 ---
 
-YggUtils reads `YggUtils.yml` from its working directory, which is the directory from which you run `java -jar YggUtils.jar`. If the file is missing, YggUtils creates it with blank values and stops. Fill in both settings before starting the server.
+YggUtils reads `YggUtils.yml` from its working directory, which is the directory from which you run `java -jar YggUtils.jar`. If the file is missing, YggUtils creates it with default example values and `autoRestart: false`, then stops. Replace the example values before starting the server.
 
 ```yaml title="YggUtils.yml"
 authserver: https://auth.example.com
 serverfile: server.jar
+autoRestart: false
 ```
 
 ## Settings
@@ -17,6 +18,7 @@ serverfile: server.jar
 | --- | --- | --- |
 | `authserver` | URL | Root URL of the Yggdrasil-compatible authentication service used by authlib-injector. See [Authlib Injector](/docs/authlib-injector) for URL requirements. |
 | `serverfile` | Path to a JAR | Minecraft server JAR to launch. A relative path is resolved from YggUtils' working directory. |
+| `autoRestart` | Boolean | Whether YggUtils restarts the server after a non-zero exit. Defaults to `false`; existing configs without this setting also use `false`. Set it to `true` to enable restarts. |
 
 <Callout type="warn" title="Use the correct working directory">
   If your hosting panel starts YggUtils from a different directory than you expect, a relative `serverfile` path may not point to your server JAR. Put the JAR where the panel runs the command, or configure the appropriate path.
@@ -26,9 +28,10 @@ serverfile: server.jar
 
 | Condition | What happens |
 | --- | --- |
-| `YggUtils.yml` is missing | A blank config is created; YggUtils stops so you can fill it in. |
+| `YggUtils.yml` is missing | A config with example values and `autoRestart: false` is created; YggUtils stops so you can replace the examples. |
 | Either setting is empty | YggUtils prints a warning and does not launch the server. |
 | The configured server JAR cannot be found | YggUtils reports an error and exits with code `1`. |
+| `autoRestart` is not `true` or `false` | YggUtils rejects the configuration with an invalid-value error. |
 
 For wrapper and server exit statuses, including authlib-injector download failures, see [Exit Codes](/docs/exit-codes).
 
