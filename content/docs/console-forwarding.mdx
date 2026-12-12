@@ -1,46 +1,29 @@
 ---
 title: Console Forwarding
-description: How YggUtils provides a transparent two-way console interface with the running server.
+description: Use the YggUtils console to send commands to your Minecraft server and read its output.
 icon: Terminal
 ---
 
-YggUtils provides a fully transparent console interface. Anything you type is sent directly to the running server, and everything the server outputs is printed back to you — with no wrapper prefix or modification.
+Once the server is running, use the same console that started YggUtils to interact with it. Type a Minecraft server command and press Enter; YggUtils forwards the line to the server process.
 
-## Input Forwarding
-
-A background thread reads lines from your terminal's stdin and writes them to the server process's stdin. All standard server commands work as expected:
-
-```
+```text
 say Hello, world!
-op PlayerName
 whitelist add PlayerName
 stop
 ```
 
-Input is forwarded after you press Enter. Empty lines are silently ignored.
+## Server output
 
-## Output Streaming
+YggUtils displays the server's output in the console. The server's standard output and error output are combined, so errors should appear in the same stream. The displayed lines are also appended to `YggUtils-server.log` in the working directory.
 
-The server's stdout and stderr are merged into a single stream. YggUtils reads this line by line and:
-
-- Prints each line to your console immediately
-- Appends each line to `YggUtils-server.log` in the working directory
-
-<Callout type="info" title="Info">
-  There is no prefix or wrapper label added to server output. What the server prints is exactly what you see.
+<Callout type="info" title="The output is the server's output">
+  YggUtils does not add a wrapper prefix to the lines it displays. For the log file's location and persistence, see [File Structure](/docs/file-structure).
 </Callout>
 
-## Log File
+## What the console does not provide
 
-All server output is appended to `YggUtils-server.log`. This file grows across restarts, giving you a continuous history of the server's output sessions.
+This is a local input/output connection to the server process. It is not a remote console service such as RCON, and it does not parse server messages into events. Use your server software or plugins for remote administration, log rotation, and event-specific behavior.
 
-If you want per-session logs, clear or rename this file manually before starting the server.
-
-## Limitations
-
-YggUtils does not intercept or parse server output. It has no awareness of server events, player activity, or log levels. If you need any of the following, they should be managed at the Minecraft server or plugin level:
-
-- Structured log handling or rotation
-- RCON integration
-- Remote console access
-- Event-based triggers
+<Callout type="warn" title="Stopping the server">
+  Use the server's `stop` command for a normal shutdown. If the server exits with a non-zero status instead, YggUtils treats that as an unexpected exit; see [Auto-Restart](/docs/auto-restart).
+</Callout>
