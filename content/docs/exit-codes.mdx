@@ -1,37 +1,30 @@
 ---
 title: Exit Codes
-description: Reference for all exit codes produced by YggUtils and the Minecraft server process it manages.
+description: Distinguish YggUtils setup failures from the Minecraft server status used for restart decisions.
 icon: Hash
 ---
 
-YggUtils uses exit codes to communicate the reason it stopped. This is useful for hosting panels, process monitors, or startup scripts that observe the wrapper process.
+YggUtils has its own startup/exit results, and the Minecraft server process has a separate exit status. Do not treat the server's status as a wrapper error code: YggUtils uses it to decide whether to stop or restart.
 
-## YggUtils Exit Codes
+## YggUtils results
 
-These codes are produced by the **YggUtils wrapper itself**.
+| Code | Situation | What to do |
+| --- | --- | --- |
+| `0` | The configuration file was missing and YggUtils created a blank one. | Fill in `authserver` and `serverfile`, then run again. |
+| `0` | A required configuration value is empty. | Fill in both values in `YggUtils.yml`, then run again. |
+| `0` | The server process exited cleanly. | No action is needed if you intended to stop it. |
+| `1` | The configured server JAR could not be found. | Check `serverfile` and the directory from which YggUtils is run. |
+| `1` | The authlib-injector download failed or the expected agent file is unavailable. | Check whether the host can download the agent; see [Authlib Injector](/docs/authlib-injector). |
 
-| Code | Reason |
-|---|---|
-| `0` | Config file was missing — generated successfully, fill it in and re-run |
-| `0` | Config values are empty — fill in `authserver` and `serverfile` |
-| `0` | Server shut down cleanly (server process exited with code `0`) |
-| `1` | `serverfile` path does not exist on disk |
-| `1` | authlib-injector download failed |
-| `1` | authlib-injector file missing after a download was attempted |
-
-<Callout type="info" title="Info">
-  A `0` exit from YggUtils always means either a successful clean stop, or a setup step that requires your attention (config missing or incomplete). It is never an error state.
+<Callout type="warn" title="Code 0 does not always mean a server ran">
+  A missing or incomplete config can result in code `0` even though YggUtils did not start the server. Check the console message as well as the code.
 </Callout>
 
-## Server Exit Codes
+## Minecraft server status
 
-These codes are produced by the **Minecraft server process** and observed by YggUtils to decide whether to restart.
+| Server process status | Meaning to YggUtils | Result |
+| --- | --- | --- |
+| `0` | Clean exit, such as a normal `stop` command. | YggUtils exits. |
+| Non-zero | Unexpected exit. | YggUtils waits 3 seconds and tries again. |
 
-| Code | Meaning | YggUtils Action |
-|---|---|---|
-| `0` | Clean shutdown via `/stop` or equivalent | Wrapper exits with code `0` |
-| Non-zero | Crash, OOM kill, or unexpected termination | Restart after 3 seconds |
-
-<Callout type="warn" title="Warning">
-  YggUtils does not remap or translate server exit codes. The restart/stop decision is based purely on whether the code equals `0` or not.
-</Callout>
+YggUtils makes this decision based on whether the server status is zero; it does not provide a separate table of server-specific error meanings. See [Auto-Restart](/docs/auto-restart) for what to do when a restart repeats.

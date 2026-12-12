@@ -1,47 +1,28 @@
 ---
 title: Auto-Restart
-description: How YggUtils detects server crashes and automatically relaunches the server.
+description: Learn when YggUtils restarts the server and how to stop it cleanly.
 icon: RefreshCw
 ---
 
-YggUtils automatically restarts your Minecraft server if it exits unexpectedly, with no extra configuration needed.
+YggUtils decides what to do after the Minecraft server process exits by checking its exit code. This decision applies to the server process, not to setup failures that happen before launch.
 
-## How It Works
+| Server exit status | YggUtils behavior |
+| --- | --- |
+| `0` | Treats the server as cleanly stopped and exits. |
+| Non-zero | Waits 3 seconds, then tries to start the server again. |
 
-After the server process exits, YggUtils inspects the exit code:
+## Stop normally
 
-| Exit Code | Meaning | Action |
-|---|---|---|
-| `0` | Clean shutdown (`/stop`) | YggUtils exits alongside the server |
-| Non-zero | Crash or unexpected termination | Wait 3 seconds, then relaunch |
+Send `stop` through the YggUtils console. The server shuts down; when it exits with code `0`, YggUtils stops too. See [Console Forwarding](/docs/console-forwarding) for how commands reach the server.
 
-This loop runs indefinitely until a clean shutdown occurs.
+## If the server keeps restarting
 
-## Triggering a Clean Shutdown
+A restart means the server process returned a non-zero status. Check the latest output in `YggUtils-server.log` and the server's own diagnostic output, then address the underlying problem before the next start. YggUtils does not explain the reason for a crash; it reacts to the exit status.
 
-To stop both the server and YggUtils together, shut down the server normally from within Minecraft or your console:
-
-```
-stop
-```
-
-YggUtils forwards this to the server process. The server exits with code `0`, and the wrapper exits with it.
-
-## Crash Behaviour
-
-When the server crashes — for example, from an `OutOfMemoryError`, a fatal plugin exception, or an external kill signal — YggUtils will:
-
-1. Detect the non-zero exit code
-2. Wait **3 seconds**
-3. Re-run the exact same launch command
-4. Resume piping output and forwarding console input
-
-All output across restarts is appended to `YggUtils-server.log`, giving you a continuous record.
-
-## Killing YggUtils Directly
-
-<Callout type="warn" title="Warning">
-  If you terminate the YggUtils process externally (e.g. `Ctrl+C`, `SIGTERM`, or a hosting panel "stop" button), the child server process may continue running as an orphan depending on your OS and how the signal is handled.
+<Callout type="warn" title="A restart is not a repair">
+  If the server fails on every launch, it can continue restarting. Use the server output to diagnose the failure rather than relying on the restart loop to resolve it.
 </Callout>
 
-For reliable shutdown in production environments, always use `/stop` from within the server rather than terminating the wrapper process externally.
+<Accordion title="How this relates to YggUtils exit codes">
+  Codes produced before a server starts are different from the server process's exit status. See [Exit Codes](/docs/exit-codes) for the distinction.
+</Accordion>
