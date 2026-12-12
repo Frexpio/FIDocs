@@ -1,54 +1,29 @@
 ---
 title: Authlib Injector
-description: How YggUtils uses authlib-injector to redirect Minecraft authentication to a custom server.
+description: Understand how YggUtils uses authlib-injector and what your authentication service must provide.
 icon: ShieldCheck
 ---
 
-YggUtils uses [authlib-injector](https://github.com/yushijinhun/authlib-injector) to redirect Minecraft's authentication calls from Mojang's servers to your custom Yggdrasil backend.
+[authlib-injector](https://github.com/yushijinhun/authlib-injector) is a Java agent that changes how a Minecraft server makes authentication requests. YggUtils attaches the agent when it starts the server and supplies the URL configured as `authserver` in `YggUtils.yml`.
 
-## What Is authlib-injector?
-
-authlib-injector is a Java agent that patches Minecraft's bundled `authlib` at runtime using bytecode manipulation. When attached to the JVM via `-javaagent`, it intercepts all outgoing authentication requests and rewrites the target URLs — replacing `sessionserver.mojang.com` and `authserver.mojang.com` with your custom server.
-
-## Automatic Download
-
-YggUtils downloads authlib-injector automatically on first run if it isn't already present, saving it to:
-
-```
-meta/authlibinjector.jar
-```
-
-<Callout title="Info" type="info">
-  If you want to use a specific version of authlib-injector, place the JAR file manually at `meta/authlibinjector.jar` before running YggUtils. The download is skipped if the file already exists.
+<Callout type="warn" title="You must run an authentication service separately">
+  YggUtils is not an account provider or an authentication server. It does not implement the Yggdrasil API; configure a separate compatible service first.
 </Callout>
 
-## How It Is Attached
+## The URL to configure
 
-YggUtils passes authlib-injector to the server JVM using the standard Java agent flag:
+Set `authserver` to the root URL of your Yggdrasil-compatible service. Authlib-injector uses the service's API metadata to determine the authentication endpoints. Do not put an individual API endpoint in `authserver`.
 
-```bash
--javaagent:meta/authlibinjector.jar=<authserver>
-```
-
-The value after `=` is your `authserver` URL from `YggUtils.yml`. On server startup, authlib-injector fetches the API metadata from this URL to configure its URL rewrites.
-
-## Auth Server Requirements
-
-Your authentication server must:
-
-- Implement the Yggdrasil API
-- Expose an API root URL that authlib-injector can query for its metadata
-
-Most self-hosted solutions such as [blessing-skin-server](https://github.com/bs-community/blessing-skin-server) support this out of the box.
-
-The `authserver` value in your config should be the **root URL** only:
-
-```yaml
+```yaml title="YggUtils.yml"
 authserver: https://auth.example.com
 ```
 
-authlib-injector appends the necessary API paths itself — do not include a trailing path.
+The full setting reference is on [Configuration](/docs/configuration). If authentication fails after the server starts, first check that the service is reachable and that its URL is the correct root for authlib-injector.
 
-## Updating authlib-injector
+## Agent file
 
-To update to a newer version, replace `meta/authlibinjector.jar` with the new JAR manually. YggUtils will use whatever file is present at that path without any additional changes required.
+YggUtils uses `meta/authlibinjector.jar`. If that file is absent, YggUtils attempts to download the agent automatically. An existing file at that location is reused; see [File Structure](/docs/file-structure) for where it lives.
+
+<Callout type="info" title="Download failures">
+  If the agent cannot be downloaded, YggUtils cannot start the server. Check network access from the host and consult [Exit Codes](/docs/exit-codes).
+</Callout>
