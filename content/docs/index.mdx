@@ -1,5 +1,5 @@
 ---
-title: YggUtils Documentation
+title: Introduction
 description: Run a Minecraft server with authlib-injector on hosts that do not expose JVM arguments.
 icon: Box
 ---
@@ -29,6 +29,6 @@ YggUtils is a Java wrapper for Minecraft server JARs. It starts the server with 
 
 ## What YggUtils does
 
-YggUtils reads `YggUtils.yml`, attaches authlib-injector to the server process, and passes the server's console output through to its own console. The server process—not YggUtils—handles Minecraft worlds, settings, plugins, and mods.
+YggUtils reads `YggUtils.yml`, attaches authlib-injector to the server process, and passes the server's console output through to its own console. The server process, rather than YggUtils, handles Minecraft worlds, settings, plugins, and mods.
 
 For exact startup behavior, see [How Launching Works](/docs/how-launching-works). For files YggUtils uses or creates, see [File Structure](/docs/file-structure).
