@@ -1,76 +1,65 @@
 ---
 title: Getting Started
-description: Set up and run YggUtils for the first time in under five minutes.
+description: Install YggUtils, configure your server and authentication service, then start the server.
 icon: Rocket
 ---
 
-## Prerequisites
+This guide takes you from the downloaded JARs to a server launch. You will need a Java runtime compatible with your Minecraft server, the server JAR, and the URL for a Yggdrasil-compatible authentication service.
 
-Before you begin, make sure you have:
-
-- **Java** installed — use the same version your Minecraft server JAR requires
-- Your Minecraft server **`.jar` file** present in the directory you'll run YggUtils from
-- A **Yggdrasil-compatible authentication server URL**
-
-## Installation
-
-Download the latest `YggUtils.jar` from the [GitHub releases page](https://github.com/YggUtils/YggUtils/releases) and place it in the same directory as your server JAR.
-
-Your folder should look like this:
-
-```
-/server
-├── YggUtils.jar
-├── server.jar
-├── server.properties
-└── ...
-```
+<Callout type="warn" title="YggUtils does not provide an auth server">
+  Arrange your authentication service separately. YggUtils only attaches authlib-injector to the server; see [Authlib Injector](/docs/authlib-injector) for what the service URL is used for.
+</Callout>
 
 ## Setup
 
-<div className="fd-steps">
+<Steps>
+  <Step>
+    ### 1. Put the JARs in your server directory
 
-### Generate the config
+    Download `YggUtils.jar` from the [YggUtils releases](https://github.com/YggUtils/YggUtils/releases). Place it alongside your Minecraft server JAR. The `serverfile` setting is resolved from the directory in which you run YggUtils.
 
-Run YggUtils once. Since no config exists yet, it will generate `YggUtils.yml` and exit immediately.
+    ```text
+    server/
+    ├── YggUtils.jar
+    └── server.jar
+    ```
+  </Step>
+  <Step>
+    ### 2. Generate the configuration
 
-```bash
-java -jar YggUtils.jar
-```
+    Open a terminal or hosting-panel console in that directory and run:
 
-You'll see:
+    ```bash
+    java -jar YggUtils.jar
+    ```
 
-```
-[YggUtils] No configuration found. A default config has been generated: YggUtils.yml
-[YggUtils] Please fill in 'authserver' and 'serverfile' before running again.
-```
+    On the first run, YggUtils creates `YggUtils.yml` with blank settings and stops so you can edit it.
+  </Step>
+  <Step>
+    ### 3. Add your service URL and server JAR name
 
-### Edit the config
+    Open `YggUtils.yml` and replace the blank values. For example:
 
-Open `YggUtils.yml` and fill in both fields:
+    ```yaml title="YggUtils.yml"
+    authserver: https://auth.example.com
+    serverfile: server.jar
+    ```
 
-```yaml
-authserver: https://your.auth.server
-serverfile: server.jar
-```
+    `authserver` is the root URL for your authentication service. `serverfile` is the server JAR filename, relative to the directory you run YggUtils from. See [Configuration](/docs/configuration) for validation details.
+  </Step>
+  <Step>
+    ### 4. Start the server
 
-| Field | Description |
-|---|---|
-| `authserver` | Root URL of your Yggdrasil-compatible authentication server |
-| `serverfile` | Filename of your Minecraft server JAR, relative to the working directory |
+    Run the same command again:
 
-### Start the server
+    ```bash
+    java -jar YggUtils.jar
+    ```
 
-Run YggUtils again. It will silently launch your server with authlib-injector attached.
+    Server output appears in the console. Type server commands there as you normally would. See [Console Forwarding](/docs/console-forwarding) if you need more detail.
+  </Step>
+</Steps>
 
-```bash
-java -jar YggUtils.jar
-```
-
-All server output passes through to your console exactly as normal.
-
-</div>
-
-<Callout title="Warning" type="warn">
-  If either `authserver` or `serverfile` is left unchanged in the config, YggUtils will print a warning and exit without starting the server.
+<Callout type="info" title="If it does not start">
+  Check that both settings are filled in and that the server JAR exists at the path you configured. The [Exit Codes](/docs/exit-codes) page explains setup failures and server restarts.
 </Callout>

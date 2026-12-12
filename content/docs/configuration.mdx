@@ -1,74 +1,37 @@
 ---
 title: Configuration
-description: Complete reference for YggUtils.yml — every field, type, default, and validation rule.
+description: Configure the authentication service and Minecraft server JAR in YggUtils.yml.
 icon: Settings
 ---
 
-YggUtils is configured through a single YAML file — `YggUtils.yml` — located in the same directory you run the JAR from.
+YggUtils reads `YggUtils.yml` from its working directory, which is the directory from which you run `java -jar YggUtils.jar`. If the file is missing, YggUtils creates it with blank values and stops. Fill in both settings before starting the server.
 
-## Generating the Config
-
-If `YggUtils.yml` does not exist when YggUtils starts, it is created automatically and YggUtils exits immediately with code `0`:
-
-```yaml
-authserver: ''
-serverfile: ''
-```
-
-Fill in both fields and run YggUtils again.
-
-## Fields
-
-### `authserver`
-
-| Property | Value |
-|---|---|
-| Type | `string` |
-| Required | Yes |
-| Default | *(empty)* |
-
-The root URL of your Yggdrasil-compatible authentication server. This is passed directly to authlib-injector as the agent argument.
-
-```yaml
+```yaml title="YggUtils.yml"
 authserver: https://auth.example.com
-```
-
-<Callout type="warn" title="Warning">
-  Provide only the root URL. Do not include a trailing path — authlib-injector appends the necessary API paths itself.
-</Callout>
-
-### `serverfile`
-
-| Property | Value |
-|---|---|
-| Type | `string` |
-| Required | Yes |
-| Default | *(empty)* |
-
-The filename of the Minecraft server JAR to launch, relative to the working directory.
-
-```yaml
 serverfile: server.jar
 ```
 
-YggUtils verifies this file exists on disk before starting. If it does not exist, YggUtils exits with code `1`.
+## Settings
 
-## Full Example
+| Setting | Required value | What it is used for |
+| --- | --- | --- |
+| `authserver` | URL | Root URL of the Yggdrasil-compatible authentication service used by authlib-injector. See [Authlib Injector](/docs/authlib-injector) for URL requirements. |
+| `serverfile` | Path to a JAR | Minecraft server JAR to launch. A relative path is resolved from YggUtils' working directory. |
 
-```yaml
-authserver: https://auth.example.com
-serverfile: fabric-server-launch.jar
-```
+<Callout type="warn" title="Use the correct working directory">
+  If your hosting panel starts YggUtils from a different directory than you expect, a relative `serverfile` path may not point to your server JAR. Put the JAR where the panel runs the command, or configure the appropriate path.
+</Callout>
 
-## Validation Rules
+## Validation and startup results
 
-| Condition | Behaviour | Exit Code |
-|---|---|---|
-| File does not exist | Config generated, prompts to fill it in | `0` |
-| `authserver` is empty | Warning printed, server not started | `0` |
-| `serverfile` is empty | Warning printed, server not started | `0` |
-| `serverfile` file not found on disk | Error printed | `1` |
+| Condition | What happens |
+| --- | --- |
+| `YggUtils.yml` is missing | A blank config is created; YggUtils stops so you can fill it in. |
+| Either setting is empty | YggUtils prints a warning and does not launch the server. |
+| The configured server JAR cannot be found | YggUtils reports an error and exits with code `1`. |
 
-## Reconfiguring
+For wrapper and server exit statuses, including authlib-injector download failures, see [Exit Codes](/docs/exit-codes).
 
-Edit `YggUtils.yml` directly and restart YggUtils to apply changes. To reset to a blank config, delete the file and run YggUtils once to regenerate it.
+## Change or reset settings
+
+Edit `YggUtils.yml` and start YggUtils again to use the new values. To generate a fresh blank file, remove the existing config and run YggUtils once; it creates the file and stops. Keep a copy of your working configuration if you may need to restore it.

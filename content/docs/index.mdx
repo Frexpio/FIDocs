@@ -1,38 +1,34 @@
 ---
-title: What is YggUtils?
-description: An overview of YggUtils, and what problem it solves.
+title: Introduction
+description: Run a Minecraft server with authlib-injector on hosts that do not expose JVM arguments.
 icon: Box
 ---
 
-YggUtils is a lightweight Java server wrapper that injects [authlib-injector](https://github.com/yushijinhun/authlib-injector) into any Minecraft server's JVM at launch — enabling custom Yggdrasil authentication on hosting environments where you cannot set JVM arguments directly.
+YggUtils is a Java wrapper for Minecraft server JARs. It starts the server with [authlib-injector](https://github.com/yushijinhun/authlib-injector) attached, so the server can use a separate Yggdrasil-compatible authentication service even when your hosting panel does not let you edit the server's JVM arguments.
 
-<Callout title="Just want to get running?" type="info">
-  Head to the [Getting Started](/docs/getting-started) page.
+<Callout type="info" title="What you need">
+  YggUtils is not an authentication service. You need to provide the URL of a compatible service; YggUtils does not host accounts or implement the Yggdrasil API.
 </Callout>
 
-## The Problem It Solves
-
-Most Minecraft hosting panels don't let you modify JVM startup flags. Running a private network with a custom auth server normally requires adding a `-javaagent` flag to the JVM — something many shared hosts simply don't expose.
-
-YggUtils wraps your server JAR and handles the agent injection itself, so you only need to run one JAR.
-
-## Key Features
+## Choose where to go next
 
 <Cards>
-  <Card title="Authlib Injector Fetching">
-    Downloads and manages `authlib-injector.jar` automatically. No manual installation required.
+  <Card title="Get started" href="/docs/getting-started">
+    Download YggUtils, create its configuration, and start your server.
   </Card>
-  <Card title="Simple Configuration">
-    A single YAML file controls which auth server and JAR to use. No interactive setup prompts.
+  <Card title="Configure YggUtils" href="/docs/configuration">
+    Learn what each setting means and how YggUtils validates it.
   </Card>
-  <Card title="Auto-Restart">
-    Detects crashes via non-zero exit codes and relaunches the server after a 3-second delay.
+  <Card title="Authentication setup" href="/docs/authlib-injector">
+    Understand authlib-injector and the authentication service URL.
   </Card>
-  <Card title="Silent Operation">
-    No wrapper noise in your console. Server output is passed through exactly as produced.
+  <Card title="Run and manage your server" href="/docs/console-forwarding">
+    See how console input, output, and automatic restarts work.
   </Card>
 </Cards>
 
-## What YggUtils Is Not
+## What YggUtils does
 
-YggUtils is **not** an authentication server. It does not implement the Yggdrasil API itself — it simply redirects your Minecraft server's auth calls to whichever backend you configure. You will need a separately hosted Yggdrasil-compatible auth server.
+YggUtils reads `YggUtils.yml`, attaches authlib-injector to the server process, and passes the server's console output through to its own console. The server process, rather than YggUtils, handles Minecraft worlds, settings, plugins, and mods.
+
+For exact startup behavior, see [How Launching Works](/docs/how-launching-works). For files YggUtils uses or creates, see [File Structure](/docs/file-structure).

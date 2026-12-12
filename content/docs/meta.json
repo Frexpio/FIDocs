@@ -4,17 +4,17 @@
   "icon": "Building",
   "root": true,
   "pages": [
-    "---Introduction---",
+    "---Start Here---",
     "index",
     "getting-started",
-    "comparisons",
-    "---Guide---",
-    "how-launching-works",
+    "---Configure---",
+    "configuration",
     "authlib-injector",
+    "---Operate---",
     "console-forwarding",
     "auto-restart",
+    "how-launching-works",
     "---Reference---",
-    "configuration",
     "file-structure",
     "exit-codes"
   ]

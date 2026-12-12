@@ -1,61 +1,36 @@
 ---
 title: File Structure
-description: Every file and directory that YggUtils creates or uses during operation.
+description: Find the configuration, server JAR, agent, and log files used by YggUtils.
 icon: FolderOpen
 ---
 
-This page describes all files and directories that YggUtils creates or manages at runtime.
+YggUtils uses the directory from which you run it as its working directory. The following example shows the files it expects or writes there:
 
-## Directory Layout
-
-```
-/your-server-directory
-├── YggUtils.jar                  ← the wrapper you run
-├── YggUtils.yml                  ← configuration file
-├── YggUtils-server.log           ← appended server output log
-├── server.jar                    ← your Minecraft server JAR
-├── meta/
-│   └── authlibinjector.jar       ← auto-downloaded on first run
-├── server.properties
-├── world/
-└── ...
+```text
+server/                           # working directory
+├── YggUtils.jar                  # wrapper you run
+├── YggUtils.yml                  # settings; created if missing
+├── YggUtils-server.log           # server output; appended to
+├── server.jar                    # Minecraft server JAR from serverfile
+└── meta/
+    └── authlibinjector.jar       # agent used by the wrapper
 ```
 
-## File Reference
+## Files YggUtils uses
 
-### `YggUtils.yml`
+| Path | Purpose | Notes |
+| --- | --- | --- |
+| `YggUtils.yml` | Stores `authserver` and `serverfile`. | Generated with blank values if missing. See [Configuration](/docs/configuration). |
+| `meta/authlibinjector.jar` | Authlib-injector agent attached to the server. | Downloaded if absent. See [Authlib Injector](/docs/authlib-injector). |
+| `YggUtils-server.log` | Captures server output. | Output is appended; YggUtils does not clear the file between runs. See [Console Forwarding](/docs/console-forwarding). |
+| Your server JAR | The Minecraft server that YggUtils starts. | The `serverfile` value points to it; it must exist before launch. |
 
-The configuration file. Generated automatically on first run if missing. Contains `authserver` and `serverfile`.
-
-See the [Configuration](/docs/configuration) page for full field documentation.
-
----
-
-### `YggUtils-server.log`
-
-A plain-text log of all server output. YggUtils appends to this file across sessions — it is **never** cleared automatically.
-
-Each line is written exactly as the server produced it. No timestamp or wrapper prefix is added.
-
-<Callout type="info" title="Info">
-  If you want per-session logs, manually clear or rename this file before starting the server.
+<Callout type="info" title="Keep logs in mind">
+  Because the output log is appended across runs, it can grow over time. If you want a fresh log for a new session, archive or clear it before starting YggUtils.
 </Callout>
 
----
-
-### `meta/authlibinjector.jar`
-
-The authlib-injector Java agent binary. Downloaded automatically from the official GitHub release on first run.
-
-<Callout type="info" title="Info">
-  If you want to pin a specific version of authlib-injector, place the JAR at this path manually before running YggUtils. The automatic download is skipped if the file already exists.
-</Callout>
-
-## What YggUtils Does Not Touch
-
-YggUtils does not create or modify any Minecraft server files. The following remain entirely under the server JAR's control:
-
-- `server.properties`
-- `ops.json`, `whitelist.json`, `banned-players.json`
-- World data
-- Plugin and mod files
+<Accordions>
+  <Accordion title="Files belonging to your Minecraft server">
+    World data, `server.properties`, plugin and mod files, and other server data belong to the Minecraft server software. YggUtils' documented files are the wrapper configuration, agent file, and output log; see your server software's documentation for its own file behavior.
+  </Accordion>
+</Accordions>

@@ -1,68 +1,45 @@
 ---
 title: How Launching Works
-description: A detailed walkthrough of everything YggUtils does from startup to server launch.
+description: Follow the startup sequence from configuration checks to the running Minecraft server.
 icon: Play
 ---
 
-When you run `java -jar YggUtils.jar`, several things happen in sequence before your Minecraft server starts.
+Running `java -jar YggUtils.jar` starts YggUtils first. YggUtils prepares the authlib-injector agent, checks its configuration, and then launches the configured Minecraft server JAR.
 
-## Startup Sequence
+## Startup sequence
 
-<div className="fd-steps">
+<Steps>
+  <Step>
+    ### 1. Prepare authlib-injector
 
-### Meta directory
+    YggUtils uses `meta/authlibinjector.jar`. If the file is missing, it attempts to download the agent. If the download fails, the server cannot be launched. See [Authlib Injector](/docs/authlib-injector) for the agent's purpose.
+  </Step>
+  <Step>
+    ### 2. Read and check `YggUtils.yml`
 
-YggUtils ensures a `meta/` directory exists in the working directory. This is where `authlibinjector.jar` is stored.
+    YggUtils checks that `authserver` and `serverfile` have values and that the configured server JAR exists. If the config is absent, it creates a blank one and stops. See [Configuration](/docs/configuration) for each setting and [Exit Codes](/docs/exit-codes) for failures.
+  </Step>
+  <Step>
+    ### 3. Start the server process
 
-### Authlib-injector check
+    YggUtils starts the configured server JAR with authlib-injector attached. The launch also includes the `nogui` argument.
+  </Step>
+  <Step>
+    ### 4. Keep the console connected
 
-If `meta/authlibinjector.jar` is not present, YggUtils downloads it automatically from the official GitHub release. If the download fails, YggUtils exits with code `1` and prints an error.
+    While the server runs, YggUtils forwards console input and server output. Output is also written to `YggUtils-server.log`. Details are on [Console Forwarding](/docs/console-forwarding).
+  </Step>
+  <Step>
+    ### 5. Handle the server exit
 
-### Config validation
+    YggUtils checks the server process's exit code. A clean exit ends the wrapper; a non-zero exit triggers a restart after a delay. See [Auto-Restart](/docs/auto-restart).
+  </Step>
+</Steps>
 
-YggUtils reads `YggUtils.yml` and verifies:
+## Advanced: Java arguments
 
-- The file exists
-- Both `authserver` and `serverfile` are non-empty strings
-- The file named in `serverfile` exists on disk
-
-See [Config Validation](/docs/configuration#validation-rules) for full behaviour on each failure case.
-
-### Server launch
-
-YggUtils starts the server via `ProcessBuilder` with the following effective command:
-
-```bash
-java -javaagent:meta/authlibinjector.jar=<authserver> -jar <serverfile> nogui
-```
-
-The `nogui` flag is always appended. stderr is merged into stdout so all output flows through a single stream.
-
-### Console forwarding
-
-A background thread reads from your stdin and writes each line to the server process's stdin, forwarding your commands in real time.
-
-### Output piping
-
-A second background thread reads the server's stdout line by line, prints each line to your console, and appends it to `YggUtils-server.log`.
-
-</div>
-
-## The Restart Loop
-
-After launching, YggUtils blocks waiting for the server process to exit. The exit code determines what happens next:
-
-| Exit Code | Meaning | Action |
-|---|---|---|
-| `0` | Clean shutdown (`/stop`) | YggUtils exits normally |
-| Non-zero | Crash or unexpected exit | Wait 3 seconds, then relaunch |
-
-This loop continues until a clean shutdown occurs or YggUtils itself is terminated.
-
-## JVM Flags
-
-<Callout title="Warning" type="warn">
-  YggUtils does not pass any additional JVM flags to the server process. Flags such as heap size (`-Xmx`) or GC tuning options set on the YggUtils invocation itself do **not** carry through to the spawned server process.
-</Callout>
-
-If you need custom JVM flags for the server, configure them at the hosting level or wrap YggUtils in a startup script that launches the server directly with those flags in addition to the agent argument.
+<Accordions>
+  <Accordion title="How JVM arguments are handled">
+    The server runs as a child Java process. JVM arguments supplied when starting YggUtils are not passed through to that child process. Configure memory or other JVM options through your hosting panel if it supports them. If it does not, check the panel's startup options before relying on YggUtils for JVM tuning.
+  </Accordion>
+</Accordions>
