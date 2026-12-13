@@ -33,7 +33,7 @@ export function Hero() {
       <div className="relative z-10 flex min-h-[calc(100svh-57px)] items-center px-8 lg:px-14">
         <div className="w-full max-w-xl">
           <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
-            <span className="text-fd-primary">YggUtils</span>
+            <span className="text-fd-primary">Frex Injector</span>
             <br />
             Run authlib-injector
             <br />
@@ -41,7 +41,7 @@ export function Hero() {
           </h1>
 
           <p className="mt-8 text-lg leading-8 text-fd-muted-foreground">
-            Built for hosts that don't expose JVM arguments.
+            Built for hosts that don&apos;t expose JVM arguments.
           </p>
           <div className="flex gap-2">
             <Link
@@ -55,7 +55,7 @@ export function Hero() {
               Getting Started
             </Link>
             <Link
-              href="https://github.com/YggUtils/YggUtils"
+              href="https://github.com/Frexpio/frex-injector"
               className={cn(
                 buttonVariants({ variant: "secondary" }),
                 "mt-8 mb-12 gap-2 w-40 rounded-xl",

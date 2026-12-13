@@ -3,12 +3,15 @@ import './global.css';
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://yggutils.vercel.app"),
+  metadataBase: new URL("https://frexpio.vercel.app"),
   title: {
-    default: "YggUtils",
-    template: "%s | YggUtils",
+    default: "Frex Injector",
+    template: "%s | Frex Injector",
   },
-  description: "Run authlib-injector on any server.",
+  description: "Modern Yggdrasil authentication for Minecraft servers.",
+  icons: {
+    icon: "/icon.svg",
+  },
 };
 
 export default function Layout({ children }: LayoutProps<'/'>) {

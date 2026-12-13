@@ -1,20 +1,21 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import { appName, gitConfig } from './shared';
-import Image from "next/image";
+import Image from 'next/image';
 
 export function baseOptions(): BaseLayoutProps {
   return {
     nav: {
-      // JSX supported
       title: (
         <div className="flex items-center gap-2">
           <Image
-            src="/yggutils.svg"
-            alt="YggUtils"
-            width={20}
-            height={20}
+            src="/syringe.svg"
+            alt=""
+            width={24}
+            height={24}
+            className="site-logo"
+            priority
           />
-          <span>{appName}</span>
+          <span className="font-semibold">{appName}</span>
         </div>
       ),
     },

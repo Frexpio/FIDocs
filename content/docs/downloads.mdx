@@ -1,30 +1,68 @@
 ---
 title: Downloads
-description: Download the latest YggUtils JAR or browse previous releases.
+description: Download Frex Injector releases or build the agent locally.
 icon: Download
 ---
 
-## All releases
+## Recommended release
 
 <Cards>
   <Card
-    title="Download latest — v1.1.0"
-    href="https://github.com/YggUtils/YggUtils/releases/latest/download/YggUtils-1.1.0.jar"
+    title="Frex Injector v1.2.9"
+    href="https://github.com/Frexpio/frex-injector/releases/download/v1.2.9/frex-injector-1.2.9.jar"
   >
-    Download `YggUtils-1.1.0.jar`, the latest release.
+    Download the latest release JAR directly.
   </Card>
   <Card
-    title="v1.1.0"
-    href="https://github.com/YggUtils/YggUtils/releases/download/v1.1.0/YggUtils-1.1.0.jar"
+    title="Release notes"
+    href="https://github.com/Frexpio/frex-injector/releases/tag/v1.2.9"
   >
-    Download `YggUtils-1.1.0.jar`.
+    View the v1.2.9 release details.
   </Card>
   <Card
-    title="v1.0.0"
-    href="https://github.com/YggUtils/YggUtils/releases/download/v1.0.0/YggUtils.jar"
+    title="CI artifacts"
+    href="https://github.com/Frexpio/frex-injector/actions/workflows/ci.yml"
   >
-    Download `YggUtils.jar`.
+    Browse builds produced by the continuous integration workflow.
   </Card>
 </Cards>
 
-See the [YggUtils releases page](https://github.com/YggUtils/YggUtils/releases) for release notes and future versions.
+<Callout type="info" title="JAR name">
+  Rename the downloaded JAR if desired. Keep the filename in your `-javaagent` argument consistent.
+</Callout>
+
+## Verify the download
+
+A Frex Injector JAR is a Java agent. Confirm it exists and is readable before starting the server:
+
+```bash
+ls -l frex-injector-1.2.9.jar
+java -version
+```
+
+The project targets Java 8 and recommends JDK 17 or newer for building.
+
+## Build from source
+
+<Steps>
+  <Step>
+    ### Clone the repository
+
+    ```bash
+    git clone https://github.com/Frexpio/frex-injector.git
+    cd frex-injector
+    ```
+  </Step>
+  <Step>
+    ### Build with Gradle
+
+    ```bash
+    ./gradlew build
+    ```
+  </Step>
+  <Step>
+    ### Copy the artifact
+
+    The runnable JAR is written under `build/libs`.
+  </Step>
+</Steps>

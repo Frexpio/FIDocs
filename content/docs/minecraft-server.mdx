@@ -1,0 +1,71 @@
+---
+title: Minecraft Server Setup
+description: Configure Vanilla, Paper, Spigot, BungeeCord and Velocity for Frex Injector.
+icon: Server
+---
+
+Frex Injector works by loading into the JVM before Minecraft code starts. Load it on every server process that participates in authentication.
+
+## Vanilla, Spigot and Paper
+
+Set `server.properties`:
+
+```properties
+online-mode=true
+enforce-secure-profile=true
+```
+
+For servers newer than 1.19, secure profile enforcement should be enabled. If secure chat signing is unwanted, provider and server behavior should be tested together before deployment.
+
+Start from the server directory:
+
+```bash
+java -javaagent:frex-injector.jar=https://auth.example/ -jar server.jar nogui
+```
+
+Use the absolute JAR path if the working directory is uncertain:
+
+```bash
+java -javaagent:/srv/minecraft/frex-injector.jar=https://auth.example/ -jar /srv/minecraft/server.jar nogui
+```
+
+## BungeeCord and Velocity
+
+Load the injector on the proxy and every backend server.
+
+<Tabs items={['Proxy', 'Backend']}>
+  <Tab value="Proxy">
+    ```bash
+    java -javaagent:frex-injector.jar=https://auth.example/ -jar proxy.jar
+    ```
+
+    Keep `online-mode=true` on BungeeCord or Velocity.
+  </Tab>
+  <Tab value="Backend">
+    ```bash
+    java -javaagent:frex-injector.jar=https://auth.example/ -jar server.jar nogui
+    ```
+
+    Set `online-mode=false` on backend servers. Protect backend ports from direct public access.
+  </Tab>
+</Tabs>
+
+Enable secure chat handling on proxy and server software that exposes the setting.
+
+## Mojang skins
+
+The injector can preserve access to Mojang skins through the Mojang namespace.
+
+```text
+Notch@mojang
+```
+
+It creates a distinct virtual UUID for the `@mojang` name instead of duplicating the player's normal UUID.
+
+Add a SOCKS proxy if Mojang API access requires one:
+
+```bash
+-Dauthlibinjector.mojangProxy=socks://proxy.example:1080
+```
+
+This setting applies to Mojang authentication service access, including the Mojang namespace and Mojang providers. It does not automatically proxy all custom Yggdrasil traffic.

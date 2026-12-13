@@ -4,6 +4,19 @@
 
 html {
   scrollbar-gutter: stable;
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-fd-primary) 28%, transparent);
+}
+
+.site-logo {
+  filter: none;
+}
+
+html.dark .site-logo {
+  filter: brightness(0) invert(1);
 }
 
 html > body[data-scroll-locked] {

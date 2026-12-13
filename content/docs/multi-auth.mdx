@@ -1,0 +1,89 @@
+---
+title: MultiAuth
+description: Configure ordered Mojang and Yggdrasil providers with failover behavior.
+icon: GitBranch
+---
+
+MultiAuth enables an ordered provider chain. Enable it with a JVM option and place an ignored placeholder in the `-javaagent` argument.
+
+```bash
+java \
+  -Dauthlibinjector.multiAuth=true \
+  -javaagent:frex-injector.jar=ignored \
+  -jar server.jar nogui
+```
+
+On first launch, Frex Injector creates `multiAuth.json` in the server working directory. Replace the generated Yggdrasil placeholder, then restart the server.
+
+<Callout type="warn" title="Restart after editing">
+  Startup stops until the placeholder `apiRoot` is replaced. The Java agent argument is ignored in MultiAuth mode.
+</Callout>
+
+## Example configuration
+
+```json title="multiAuth.json"
+{
+  "version": 1,
+  "timeoutSeconds": 5,
+  "onProviderUnavailable": "deny",
+  "providers": [
+    {
+      "id": "mojang",
+      "type": "mojang",
+      "stopFallbackIfProfileExists": true
+    },
+    {
+      "id": "custom",
+      "type": "yggdrasil",
+      "apiRoot": "https://auth.example/",
+      "stopFallbackIfProfileExists": false
+    }
+  ]
+}
+```
+
+## Provider fields
+
+| Field | Values | Purpose |
+| --- | --- | --- |
+| `id` | Unique string | Names the provider in logs and configuration |
+| `type` | `mojang` or `yggdrasil` | Selects the provider implementation |
+| `apiRoot` | Yggdrasil root URL | Required by Yggdrasil providers |
+| `timeoutSeconds` | Positive number | Sets provider request timeout |
+| `stopFallbackIfProfileExists` | Boolean | Stops fallback when a provider knows the profile but rejects authentication |
+| `onProviderUnavailable` | `deny` or `continue` | Chooses fail closed or fallback |
+
+## Authentication order
+
+The provider array determines `hasJoined` checks.
+
+<Steps>
+  <Step>
+    ### Register join requests
+
+    Join requests are registered with every provider.
+  </Step>
+  <Step>
+    ### Check providers in order
+
+    The first provider that verifies the session can complete authentication.
+  </Step>
+  <Step>
+    ### Apply fallback rules
+
+    Continue when configured. Stop immediately if the current provider owns the profile and rejects it.
+  </Step>
+</Steps>
+
+## Provider unavailable behavior
+
+<Accordions>
+  <Accordion title="deny">
+    `deny` is the default and fail-closed behavior. Authentication is denied when provider availability prevents verification.
+  </Accordion>
+  <Accordion title="continue">
+    `continue` allows later providers to answer. Use it only when fallback to another provider is intentional.
+  </Accordion>
+</Accordions>
+
+Provider access tokens are sent to every configured provider.

@@ -3,7 +3,7 @@
 import { Check, Copy } from "lucide-react";
 import { useState } from "react";
 
-const COMMAND = "java -jar YggUtils.jar";
+const COMMAND = "java -jar frex-injector.jar";
 
 export function InstallCommand() {
   const [copied, setCopied] = useState(false);

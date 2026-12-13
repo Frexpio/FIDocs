@@ -10,7 +10,7 @@ const items = [
   {
     title: "Getting Started",
     description:
-      "Install YggUtils and launch your first server in minutes.",
+      "Install Frex Injector and launch your first server in minutes.",
     href: "/docs/getting-started",
     icon: Rocket,
   },
@@ -47,7 +47,7 @@ export function FeatureGrid() {
           </h2>
 
           <p className="mt-4 text-fd-muted-foreground">
-            Everything you need to get started with YggUtils.
+            Everything you need to get started with Frex Injector.
           </p>
 
         </div>

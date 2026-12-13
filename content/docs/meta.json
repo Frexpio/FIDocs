@@ -1,22 +1,20 @@
 {
-  "title": "YggUtils",
-  "description": "Run authlib-injector on any server",
-  "icon": "Building",
+  "title": "Frex Injector",
+  "description": "Modern Yggdrasil authentication for Minecraft servers",
+  "icon": "ShieldCheck",
   "root": true,
   "pages": [
-    "---Start Here---",
+    "---Start here---",
     "index",
     "getting-started",
     "downloads",
-    "---Configure---",
+    "---Deployment---",
+    "minecraft-server",
     "configuration",
-    "authlib-injector",
-    "---Operate---",
-    "console-forwarding",
-    "auto-restart",
-    "how-launching-works",
+    "multi-auth",
+    "jvm-options",
     "---Reference---",
-    "file-structure",
-    "exit-codes"
+    "troubleshooting",
+    "license"
   ]
 }
