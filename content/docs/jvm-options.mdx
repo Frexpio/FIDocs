@@ -1,0 +1,90 @@
+---
+title: JVM Options
+description: Reference every major Frex Injector JVM option and recommended usage.
+icon: SlidersHorizontal
+---
+
+Frex Injector keeps compatibility with Authlib Injector JVM option names. Add options before `-jar`, and keep the Java agent argument first or next to the server command.
+
+```bash
+java \
+  -Dauthlibinjector.debug=verbose \
+  -Dauthlibinjector.multiAuth=true \
+  -javaagent:frex-injector.jar=ignored \
+  -jar server.jar nogui
+```
+
+## Core options
+
+| Option | Values | Default behavior |
+| --- | --- | --- |
+| `authlibinjector.multiAuth` | `true`, `false` | Enables `multiAuth.json` provider chains |
+| `authlibinjector.mojangNamespace` | `default`, `enabled`, `disabled` | Enabled when provider metadata does not disable it |
+| `authlibinjector.mojangProxy` | `socks://host:port` | Proxies Mojang API access only |
+| `authlibinjector.legacySkinPolyfill` | `default`, `enabled`, `disabled` | Enabled when legacy skin API is not advertised |
+| `authlibinjector.noShowServerName` | Boolean | Server name is shown by default |
+| `authlibinjector.disableHttpd` | Present or absent | Disables local HTTP features |
+| `authlibinjector.httpdPort` | Port number | Random port by default |
+
+## Authentication policy
+
+<Accordions>
+  <Accordion title="Mojang anti-features">
+    `-Dauthlibinjector.mojangAntiFeatures=enabled|disabled|default`
+
+    Anti-features include the Minecraft blocklist, user privilege queries, Realms, telemetry and profanity filter behavior. They are disabled by default when provider metadata does not enable them.
+  </Accordion>
+
+  <Accordion title="Profile signing keys">
+    `-Dauthlibinjector.profileKey=enabled|disabled|default`
+
+    Controls the multiplayer secure chat signing key feature introduced in newer Minecraft versions. It is disabled by default unless provider metadata enables it.
+  </Accordion>
+
+  <Accordion title="Username validation">
+    `-Dauthlibinjector.usernameCheck=enabled|disabled|default`
+
+    Disabled by default when provider metadata does not enable it. Enabling validation prevents names containing unsupported characters on Minecraft, BungeeCord and Paper.
+  </Accordion>
+</Accordions>
+
+## Local HTTP server
+
+The local HTTP server supports Mojang namespace, legacy skins and MultiAuth.
+
+```bash
+-Dauthlibinjector.httpdPort=12345
+```
+
+To disable all features that depend on it:
+
+```bash
+-Dauthlibinjector.disableHttpd=true
+```
+
+Disabling it affects Mojang namespace, legacy skin polyfill and the MultiAuth provider chain.
+
+## Debugging
+
+<Tabs items={['Common', 'Advanced']}>
+  <Tab value="Common">
+    ```bash
+    -Dauthlibinjector.debug=verbose
+    ```
+
+    Enables verbose injector logging.
+  </Tab>
+  <Tab value="Advanced">
+    ```bash
+    -Dauthlibinjector.debug=verbose,authlib,dumpClass
+    ```
+
+    Available debug flags include `verbose`, `authlib`, `dumpClass` and `printUntransformed`.
+  </Tab>
+</Tabs>
+
+To ignore packages during class analysis:
+
+```bash
+-Dauthlibinjector.ignoredPackages=com.example.internal,org.example.internal
+```

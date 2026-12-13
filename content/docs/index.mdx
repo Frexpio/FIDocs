@@ -1,34 +1,57 @@
 ---
-title: Introduction
-description: Run a Minecraft server with authlib-injector on hosts that do not expose JVM arguments.
-icon: Box
+title: Frex Injector
+description: A maintained Java agent for custom Yggdrasil authentication in Minecraft.
+icon: ShieldCheck
 ---
 
-YggUtils is a Java wrapper for Minecraft server JARs. It starts the server with [authlib-injector](https://github.com/yushijinhun/authlib-injector) attached, so the server can use a separate Yggdrasil-compatible authentication service even when your hosting panel does not let you edit the server's JVM arguments.
+Frex Injector is an actively maintained fork of Authlib Injector. It replaces the authentication endpoints used by a Minecraft Java server, letting players authenticate through your Yggdrasil-compatible service instead of only the Mojang or Microsoft ecosystem.
 
-<Callout type="info" title="What you need">
-  YggUtils is not an authentication service. You need to provide the URL of a compatible service; YggUtils does not host accounts or implement the Yggdrasil API.
+<Callout type="info" title="Frex Injector is an agent, not an auth server">
+  The injector requires a separate Yggdrasil service. It does not create accounts or implement authentication storage.
 </Callout>
 
-## Choose where to go next
+## Where should you start?
 
 <Cards>
   <Card title="Get started" href="/docs/getting-started">
-    Download YggUtils, create its configuration, and start your server.
+    Add the agent to a server and confirm the first launch.
   </Card>
-  <Card title="Configure YggUtils" href="/docs/configuration">
-    Learn what each setting means and how YggUtils validates it.
+  <Card title="Download" href="/docs/downloads">
+    Get v1.2.9 or build from source.
   </Card>
-  <Card title="Authentication setup" href="/docs/authlib-injector">
-    Understand authlib-injector and the authentication service URL.
+  <Card title="Configure a provider" href="/docs/configuration">
+    Use one Yggdrasil service or inspect API metadata.
   </Card>
-  <Card title="Run and manage your server" href="/docs/console-forwarding">
-    See how console input, output, and automatic restarts work.
+  <Card title="Build a provider chain" href="/docs/multi-auth">
+    Mix Mojang and Yggdrasil providers with ordered fallback.
   </Card>
 </Cards>
 
-## What YggUtils does
+## One agent, many integrations
 
-YggUtils reads `YggUtils.yml`, attaches authlib-injector to the server process, and passes the server's console output through to its own console. The server process, rather than YggUtils, handles Minecraft worlds, settings, plugins, and mods.
+<Steps>
+  <Step>
+    ### Load the Java agent
+    Start the JVM with `-javaagent:frex-injector.jar=<provider URL>`. The argument must appear before `-jar`.
+  </Step>
+  <Step>
+    ### Redirect authentication
+    Frex Injector discovers API metadata and rewrites the server's Yggdrasil requests.
+  </Step>
+  <Step>
+    ### Keep ecosystem compatibility
+    Existing Java packages and `authlibinjector.*` JVM options remain compatible.
+  </Step>
+</Steps>
 
-For exact startup behavior, see [How Launching Works](/docs/how-launching-works). For files YggUtils uses or creates, see [File Structure](/docs/file-structure).
+## Choose a deployment mode
+
+| Mode | Configuration source | Best for |
+| --- | --- | --- |
+| Single provider | URL after `=` | One Yggdrasil authentication service |
+| Mojang namespace | The provider URL plus JVM options | Mapping `@mojang` player names to Mojang skins |
+| MultiAuth | `multiAuth.json` | Ordered provider chains and fallback |
+
+<Callout type="warn" title="Server settings matter">
+  Minecraft 1.19 and newer use secure profiles. Set `online-mode=true` and `enforce-secure-profile=true` for Vanilla, Spigot or Paper. Proxy setups have separate rules on the [Minecraft server page](/docs/minecraft-server).
+</Callout>

@@ -6,7 +6,7 @@ export function DocsPreview() {
 
       <Image
         src="/preview.png"
-        alt="YggUtils Documentation Preview"
+        alt="Frex Injector Documentation Preview"
         fill
         priority
         className="

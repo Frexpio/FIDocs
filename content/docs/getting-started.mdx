@@ -1,66 +1,84 @@
 ---
 title: Getting Started
-description: Install YggUtils, configure your server and authentication service, then start the server.
+description: Install Frex Injector and launch a custom authenticated Minecraft server.
 icon: Rocket
 ---
 
-This guide takes you from the downloaded JARs to a server launch. You will need a Java runtime compatible with your Minecraft server, the server JAR, and the URL for a Yggdrasil-compatible authentication service.
+This guide uses a vanilla server JAR or a compatible fork such as Paper or Spigot. Before starting, confirm that you have JDK 8 or newer for running the server and the root URL of a Yggdrasil-compatible authentication service.
 
-<Callout type="warn" title="YggUtils does not provide an auth server">
-  Arrange your authentication service separately. YggUtils only attaches authlib-injector to the server; see [Authlib Injector](/docs/authlib-injector) for what the service URL is used for.
+<Callout type="warn" title="Prepare the authentication service first">
+  Frex Injector does not provide user storage or account registration. Point it to a working Yggdrasil API root.
 </Callout>
 
-## Setup
+## Quick start
 
 <Steps>
   <Step>
-    ### Put the JARs in your server directory
+    ### Download the JAR
 
-    Download `YggUtils.jar` from the [YggUtils releases](https://github.com/YggUtils/YggUtils/releases). Place it alongside your Minecraft server JAR. The `serverfile` setting is resolved from the directory in which you run YggUtils.
+    Save `frex-injector-1.2.9.jar` in the same directory as `server.jar`.
 
     ```text
     server/
-    ├── YggUtils.jar
+    ├── frex-injector-1.2.9.jar
     └── server.jar
     ```
+
+    Use the [downloads page](/docs/downloads) for the release and Actions builds.
   </Step>
   <Step>
-    ### Generate the configuration
+    ### Configure Minecraft
 
-    Open a terminal or hosting-panel console in that directory and run:
+    Open `server.properties` and set:
+
+    ```properties
+    online-mode=true
+    enforce-secure-profile=true
+    ```
+
+    The secure-profile setting applies to Minecraft 1.19 and newer. Older versions can leave it as the default if it is not supported.
+  </Step>
+  <Step>
+    ### Attach the Java agent
+
+    Replace the URL with your authentication service root. The `-javaagent` argument must come before `-jar`.
 
     ```bash
-    java -jar YggUtils.jar
+    java -javaagent:frex-injector-1.2.9.jar=https://auth.example/ -jar server.jar nogui
     ```
 
-    On the first run, YggUtils creates `YggUtils.yml` with example settings and stops so you can replace them.
+    Any value after `=` is ignored when MultiAuth is enabled.
   </Step>
   <Step>
-    ### Add your service URL and server JAR name
+    ### Verify startup
 
-    Open `YggUtils.yml` and replace the blank values. For example:
+    The JVM should start normally and the server should display the authentication server name in supported versions.
 
-    ```yaml title="YggUtils.yml"
-    authserver: https://auth.example.com
-    serverfile: server.jar
-    autoRestart: false
-    ```
-
-    `authserver` is the root URL for your authentication service. `serverfile` is the server JAR filename, relative to the directory you run YggUtils from. `autoRestart: false` keeps automatic restarts disabled. Set it to `true` only if YggUtils should restart the server after a non-zero exit. See [Configuration](/docs/configuration) for validation details.
-  </Step>
-  <Step>
-    ### Start the server
-
-    Run the same command again:
-
-    ```bash
-    java -jar YggUtils.jar
-    ```
-
-    Server output appears in the console. Type server commands there as you normally would. See [Console Forwarding](/docs/console-forwarding) if you need more detail.
+    Join only after the server says it is listening. If startup fails, follow [Troubleshooting](/docs/troubleshooting).
   </Step>
 </Steps>
 
-<Callout type="info" title="If it does not start">
-  Check that both settings are filled in and that the server JAR exists at the path you configured. The [Exit Codes](/docs/exit-codes) page explains setup failures and server restarts.
-</Callout>
+## Example file layout
+
+```text
+server/
+├── frex-injector-1.2.9.jar
+├── server.jar
+├── server.properties
+├── world/
+└── plugins/
+```
+
+## Hosting panel setup
+
+Many panels expose a startup command or JVM arguments separately. Put the complete Java agent option in the JVM arguments field and keep `-jar` in the server executable field.
+
+```text
+JVM arguments:
+-javaagent:frex-injector-1.2.9.jar=https://auth.example/
+
+Server executable:
+server.jar nogui
+```
+
+Use an absolute JAR path if your panel's working directory is not the directory that contains the injector.

@@ -4,6 +4,15 @@
 
 html {
   scrollbar-gutter: stable;
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-fd-primary) 28%, transparent);
+}
+
+.fd-steps {
+  counter-reset: fd-step;
 }
 
 html > body[data-scroll-locked] {

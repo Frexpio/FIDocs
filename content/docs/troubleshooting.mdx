@@ -1,0 +1,75 @@
+---
+title: Troubleshooting
+description: Diagnose startup, metadata, networking and authentication failures.
+icon: CircleQuestionMark
+---
+
+Start by confirming four values: the Java agent JAR exists, the JAR argument appears before `-jar`, the provider URL is the API root and `server.properties` enables the correct online mode.
+
+## Startup checklist
+
+<Steps>
+  <Step>
+    ### Confirm Java
+    Run `java -version` and verify that the server and agent use the same JVM installation.
+  </Step>
+  <Step>
+    ### Confirm paths
+    Use absolute JAR paths if the server starts through a hosting panel or different working directory.
+  </Step>
+  <Step>
+    ### Confirm provider metadata
+    Open the provider root in a browser or request it with `curl`.
+  </Step>
+  <Step>
+    ### Review startup logs
+    Re-run with `-Dauthlibinjector.debug=verbose` and inspect the first exception.
+  </Step>
+</Steps>
+
+## Common failures
+
+<Accordions>
+  <Accordion title="The server cannot find frex-injector.jar">
+    The agent path is relative to the JVM working directory. Place the JAR in that directory or use an absolute path.
+  </Accordion>
+
+  <Accordion title="UnknownHostException or connection refused">
+    Check DNS, firewall and outbound HTTPS access. Test the provider root from the Minecraft host itself:
+
+    ```bash
+    curl -I https://auth.example/
+    ```
+  </Accordion>
+
+  <Accordion title="Players cannot join after authentication">
+    Verify `online-mode=true`, confirm the Yggdrasil service supports joins and hasJoined, and check provider order in `multiAuth.json`.
+  </Accordion>
+
+  <Accordion title="Minecraft 1.19 reports secure chat or signature errors">
+    Confirm `enforce-secure-profile=true`, provider profile key support and server software compatibility. Review provider metadata for `enable_profile_key`.
+  </Accordion>
+
+  <Accordion title="MultiAuth creates an invalid configuration">
+    Replace every generated Yggdrasil placeholder. Confirm every Yggdrasil provider has an `apiRoot`, and restart after saving `multiAuth.json`.
+  </Accordion>
+
+  <Accordion title="Only Mojang skins work or custom skins fail">
+    Confirm the provider skin domains and metadata. The authentication service must serve profile textures and skin domains. For Mojang fallback, ensure `@mojang` is enabled.
+  </Accordion>
+</Accordions>
+
+## Debug commands
+
+```bash
+java \
+  -Dauthlibinjector.debug=verbose,authlib \
+  -javaagent:frex-injector.jar=https://auth.example/ \
+  -jar server.jar nogui
+```
+
+Use `dumpClass` only while investigating bytecode transformations. It produces additional files and should not remain enabled in normal production.
+
+```bash
+-Dauthlibinjector.debug=verbose,dumpClass
+```
