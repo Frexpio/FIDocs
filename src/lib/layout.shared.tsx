@@ -1,12 +1,19 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import { appName, gitConfig } from './shared';
+import Image from 'next/image';
 
 export function baseOptions(): BaseLayoutProps {
   return {
     nav: {
       title: (
         <div className="flex items-center gap-2">
-          <span className="grid size-7 place-items-center rounded-lg bg-fd-primary text-xs font-bold text-fd-primary-foreground">F</span>
+          <Image
+            src="/syringe-gradient.svg"
+            alt=""
+            width={24}
+            height={24}
+            priority
+          />
           <span className="font-semibold">{appName}</span>
         </div>
       ),
