@@ -9,6 +9,9 @@ export const metadata: Metadata = {
     template: "%s | Frex Injector",
   },
   description: "Modern Yggdrasil authentication for Minecraft servers.",
+  icons: {
+    icon: "/icon.svg",
+  },
 };
 
 export default function Layout({ children }: LayoutProps<'/'>) {

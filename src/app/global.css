@@ -11,6 +11,24 @@ html {
   background: color-mix(in srgb, var(--color-fd-primary) 28%, transparent);
 }
 
+.site-logo {
+  color: #000;
+}
+
+.site-logo-fill {
+  fill: #000;
+  stroke: #000;
+}
+
+html.dark .site-logo {
+  color: #8456E8;
+}
+
+html.dark .site-logo-fill {
+  fill: url(#navLogoGradient);
+  stroke: #8456E8;
+}
+
 html > body[data-scroll-locked] {
   margin-right: 0px !important;
   --removed-body-scroll-bar-size: 0px !important;
