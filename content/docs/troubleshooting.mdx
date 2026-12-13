@@ -11,18 +11,22 @@ Start by confirming four values: the Java agent JAR exists, the JAR argument app
 <Steps>
   <Step>
     ### Confirm Java
+
     Run `java -version` and verify that the server and agent use the same JVM installation.
   </Step>
   <Step>
     ### Confirm paths
+
     Use absolute JAR paths if the server starts through a hosting panel or different working directory.
   </Step>
   <Step>
     ### Confirm provider metadata
+
     Open the provider root in a browser or request it with `curl`.
   </Step>
   <Step>
     ### Review startup logs
+
     Re-run with `-Dauthlibinjector.debug=verbose` and inspect the first exception.
   </Step>
 </Steps>

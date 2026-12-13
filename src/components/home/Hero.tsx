@@ -41,7 +41,7 @@ export function Hero() {
           </h1>
 
           <p className="mt-8 text-lg leading-8 text-fd-muted-foreground">
-            Built for hosts that don't expose JVM arguments.
+            Built for hosts that don&apos;t expose JVM arguments.
           </p>
           <div className="flex gap-2">
             <Link

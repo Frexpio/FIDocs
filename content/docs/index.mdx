@@ -32,14 +32,17 @@ Frex Injector is an actively maintained fork of Authlib Injector. It replaces th
 <Steps>
   <Step>
     ### Load the Java agent
+
     Start the JVM with `-javaagent:frex-injector.jar=<provider URL>`. The argument must appear before `-jar`.
   </Step>
   <Step>
     ### Redirect authentication
+
     Frex Injector discovers API metadata and rewrites the server's Yggdrasil requests.
   </Step>
   <Step>
     ### Keep ecosystem compatibility
+
     Existing Java packages and `authlibinjector.*` JVM options remain compatible.
   </Step>
 </Steps>
