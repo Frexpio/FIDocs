@@ -3,7 +3,7 @@
 import { Check, Copy } from "lucide-react";
 import { useState } from "react";
 
-const COMMAND = "java -javaagent:frex-injector.jar=https://auth.example/ -jar server.jar nogui";
+const COMMAND = "java -jar frex-injector.jar";
 
 export function InstallCommand() {
   const [copied, setCopied] = useState(false);

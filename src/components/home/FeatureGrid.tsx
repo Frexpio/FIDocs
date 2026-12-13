@@ -2,46 +2,30 @@ import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
-  GitBranch,
-  ShieldCheck,
-  SlidersHorizontal,
   Rocket,
+  Settings,
 } from "lucide-react";
 
 const items = [
   {
     title: "Getting Started",
     description:
-      "Download the agent, add the JVM argument and start a custom authenticated server.",
+      "Install Frex Injector and launch your first server in minutes.",
     href: "/docs/getting-started",
     icon: Rocket,
   },
   {
-    title: "MultiAuth",
+    title: "Configuration",
     description:
-      "Combine Mojang and Yggdrasil providers in a deterministic, ordered fallback chain.",
-    href: "/docs/multi-auth",
-    icon: GitBranch,
+      "Configure authentication, launch settings and runtime behaviour.",
+    href: "/docs/configuration",
+    icon: Settings,
   },
   {
-    title: "Server Setup",
+    title: "Documentation",
     description:
-      "Configure vanilla, Paper, Spigot, proxies and secure chat correctly.",
-    href: "/docs/minecraft-server",
-    icon: ShieldCheck,
-  },
-  {
-    title: "JVM Options",
-    description:
-      "Control namespaces, anti-features, profile keys, debugging and HTTP behavior.",
-    href: "/docs/jvm-options",
-    icon: SlidersHorizontal,
-  },
-  {
-    title: "Troubleshooting",
-    description:
-      "Diagnose startup failures, provider redirects and authentication mismatches.",
-    href: "/docs/troubleshooting",
+      "Explore every feature, guide and reference page.",
+    href: "/docs",
     icon: BookOpen,
   },
 ];
@@ -63,12 +47,12 @@ export function FeatureGrid() {
           </h2>
 
           <p className="mt-4 text-fd-muted-foreground">
-            Everything you need to install, configure and operate Frex Injector.
+            Everything you need to get started with Frex Injector.
           </p>
 
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-6 lg:grid-cols-3">
 
           {items.map((item) => {
             const Icon = item.icon;
