@@ -12,21 +12,11 @@ html {
 }
 
 .site-logo {
-  color: #000;
-}
-
-.site-logo-fill {
-  fill: #000;
-  stroke: #000;
+  filter: none;
 }
 
 html.dark .site-logo {
-  color: #8456E8;
-}
-
-html.dark .site-logo-fill {
-  fill: url(#navLogoGradient);
-  stroke: #8456E8;
+  filter: brightness(0) invert(1);
 }
 
 html > body[data-scroll-locked] {
