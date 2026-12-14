@@ -35,9 +35,9 @@ export function Hero() {
           <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
             <span className="text-fd-primary">Frex Injector</span>
             <br />
-            Run authlib-injector
+            Better version of
             <br />
-            on any servers.
+            authlib-injector.
           </h1>
 
           <p className="mt-8 text-lg leading-8 text-fd-muted-foreground">
